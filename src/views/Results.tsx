@@ -59,7 +59,7 @@ export function Results({ id }: { id: string | null }) {
           <Logo className="h-16 w-16" />
           <div>
             <div className="text-sm font-semibold">{FACULTY}</div>
-            <h1 className="text-xl font-bold">تقرير نتيجة – امتحان نظريات التأثير الإعلامي</h1>
+            <h1 className="text-xl font-bold">تقرير نتيجة – منصة التدريب والتقييم الذاتي لنظريات التأثير الإعلامي</h1>
             <p className="text-sm">{new Date(attempt.submittedAt).toLocaleString('ar-EG')}</p>
           </div>
         </div>

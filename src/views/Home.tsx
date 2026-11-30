@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useApp } from '../state'
-import { bank, questions } from '../lib/bank'
+import { questions } from '../lib/bank'
+import { PLATFORM_NAME, glossary, lessons, units } from '../data/material'
 import { answeredCount, formatDuration, grade } from '../lib/exam'
 import { navigate } from '../lib/router'
 import { Icon } from '../components/Icon'
@@ -24,9 +25,9 @@ export function Home() {
           <Logo className="mx-auto h-24 w-24 shadow-lg ring-4 ring-white/30 sm:h-28 sm:w-28" />
           <p className="mt-3 text-sm font-semibold text-brand-100">{FACULTY}</p>
           <span className="chip mt-3 bg-white/15 text-white ring-1 ring-white/20">تمهيدي ماجستير الصحافة الإخبارية</span>
-          <h1 className="mt-4 text-3xl font-bold leading-tight sm:text-4xl">{bank.title}</h1>
+          <h1 className="mx-auto mt-4 max-w-2xl text-3xl font-bold leading-tight sm:text-4xl">{PLATFORM_NAME}</h1>
           <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-brand-100">
-            {questions.length} سؤال اختيار من متعدد · ترتيب عشوائي في كل محاولة · تصحيح فوري وملاحظة قصيرة بعد كل إجابة
+            امتحان تفاعلي من {questions.length} سؤال اختيار من متعدد · ترتيب عشوائي في كل محاولة · تصحيح فوري وملاحظة قصيرة بعد كل إجابة
           </p>
           <button
             onClick={() => (exam ? navigate('/exam') : setStartOpen(true))}
@@ -42,6 +43,23 @@ export function Home() {
             </div>
           )}
         </div>
+      </section>
+
+      <section className="grid gap-4 sm:grid-cols-2" aria-label="أقسام المنصة">
+        <a href="#/material" className="card group flex gap-4 p-5 transition hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-md dark:hover:border-brand-500/50">
+          <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-brand-50 text-brand-600 dark:bg-brand-500/15 dark:text-brand-300"><Icon name="book" className="h-6 w-6" /></span>
+          <span>
+            <span className="block text-lg font-bold group-hover:text-brand-700 dark:group-hover:text-brand-300">المادة العلمية</span>
+            <span className="mt-1 block text-sm leading-relaxed text-slate-600 dark:text-slate-400">{lessons.length} درسًا في {units.length} وحدات، و{glossary.length} مصطلحًا، وملفا الكتاب والمصطلحات للقراءة والتحميل.</span>
+          </span>
+        </a>
+        <a href="#/qa" className="card group flex gap-4 p-5 transition hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-md dark:hover:border-brand-500/50">
+          <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-emerald-50 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-300"><Icon name="list" className="h-6 w-6" /></span>
+          <span>
+            <span className="block text-lg font-bold group-hover:text-brand-700 dark:group-hover:text-brand-300">الأسئلة والإجابات</span>
+            <span className="mt-1 block text-sm leading-relaxed text-slate-600 dark:text-slate-400">أسئلة الامتحان الـ{questions.length} بإجاباتها وشرح كل إجابة، للمذاكرة المباشرة.</span>
+          </span>
+        </a>
       </section>
 
       <Credits />
